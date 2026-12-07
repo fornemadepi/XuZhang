@@ -17,6 +17,10 @@ A local-first **Windows Desktop Novel Editor** inspired by three-column Codex la
 [![Privacy](https://img.shields.io/badge/Data-100%25%20Local%20TXT%20%2B%20JSON-10B981?style=flat-square)](#-privacy--security)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](LICENSE)
 
+<br /><br />
+
+<img src="docs/images/workspace-main.png" alt="XuZhang Main Three-Column Workspace" width="100%" />
+
 </div>
 
 ---
@@ -44,10 +48,18 @@ Writing a long-form novel often means juggling hundreds of characters, cultivati
 - **Dedicated Character Cards**: Browse characters at any chapter boundary (**Start / End**) with search, manual author overrides, and full change history.
 - **Logic Tree Diagram**: Visualize plot relationships and causal links without leaking future chapters; automatically flags stale nodes when earlier chapters change.
 
+<p align="center">
+  <img src="docs/images/character-cards.png" alt="Dedicated Timeline-Aware Character Cards" width="96%" />
+</p>
+
 ### 3. ⚠️ Two-Tier Continuity Checking & Ripple Recheck
 - **Local Rule Engine (0 Tokens)**: Automatically catches numeric mismatches (e.g., `70` mana at end of Ch.8 vs `90` at start of Ch.9), arithmetic errors, invalid item transfers, level regression/skips, and actions by deceased characters. Configurable "recoverable" numeric fields downgrade mismatches to soft warnings.
 - **Conflict Popup vs. Sidebar Warnings**: Hard conflicts pop up immediately with **both conflicting quotes** (click to jump straight to the exact line in either chapter; mark as "Intentional" or jump to edit). Softer doubts stay unobtrusively in the sidebar.
 - **Old-Chapter Edit Ripple**: Editing an earlier chapter automatically marks affected downstream chapters as **Needs Recheck**, with a 1-click **Local Recheck (Free)** option.
+
+<p align="center">
+  <img src="docs/images/conflict-popup.png" alt="Plot Conflict Popup with Dual Verbatim Quotes" width="96%" />
+</p>
 
 ### 4. 🗺️ Novel Outline System
 - Import an existing outline, or let the AI ask 5 targeted planning questions (chapter count `1–300`, climaxes, twists, foreshadowing intervals, growth arc) and generate a full worldbuilding doc + chapter-by-chapter plan in batches.
