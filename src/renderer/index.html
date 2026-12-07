@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>续章</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar" class="hidden">
+    <button class="brand top-brand" data-act="bookshelf" title="返回书架">
+      <img src="assets/book-pen.png" alt="" width="35" height="35"><span>续章</span>
+    </button>
+    <nav id="book-tabs" aria-label="切换书籍"></nav>
+    <div class="top-actions">
+      <button class="btn sm" data-act="characters" id="open-characters" aria-pressed="false">角色卡</button>
+      <button class="btn sm add-book" data-act="new-project">＋ 新建书籍</button>
+      <button class="icon" data-act="settings" title="设置" aria-label="设置">⚙</button>
+    </div>
+  </header>
+
+  <!-- 欢迎页 -->
+  <section id="welcome" class="hidden">
+    <div class="welcome-box">
+      <div class="logo">续章</div>
+      <p id="startup-message" class="muted"></p>
+      <div class="row gap">
+        <button class="btn primary" data-act="retry-default">打开草稿</button>
+        <button class="btn" data-act="new-project">新建小说</button>
+        <button class="btn" data-act="open-project">打开小说</button>
+      </div>
+      <div id="recent"></div>
+    </div>
+  </section>
+
+  <section id="characters" class="hidden">
+    <div class="characters-inner">
+      <div class="characters-top">
+        <div>
+          <button class="back-link" data-act="leave-characters" id="characters-back">← 返回写作</button>
+          <h1>角色卡 <span id="characters-book"></span></h1>
+        </div>
+        <div class="characters-progress">
+          <label class="characters-scope">查看进度 <select id="characters-chapter"></select></label>
+          <div class="seg" id="character-position"><button data-at="start">章初</button><button data-at="end" class="on">章末</button></div>
+        </div>
+      </div>
+      <div class="characters-layout">
+        <aside class="character-directory">
+          <input id="character-search" type="search" aria-label="搜索角色" placeholder="姓名或别名">
+          <nav id="character-list" aria-label="角色列表"></nav>
+        </aside>
+        <div id="character-detail"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bookshelf" class="hidden">
+    <div class="shelf-inner">
+      <div class="shelf-head">
+        <h1>我的书架</h1>
+        <button class="btn" data-act="open-project">打开已有项目</button>
+      </div>
+      <div id="book-grid"></div>
+    </div>
+  </section>
+
+  <!-- 主界面 -->
+  <section id="main" class="hidden">
+    <aside id="left">
+      <div class="side-head">
+        <button class="back-link" data-act="bookshelf" title="返回书架（Alt+左方向键）">← <span>返回书架</span></button>
+      </div>
+      <button id="book-name" class="book" data-act="more" title="小说菜单"></button>
+      <div class="side-actions">
+        <button class="btn sm" data-act="new-chapter">＋ 新章节</button>
+        <button class="btn sm" data-act="import">导入 TXT</button>
+      </div>
+      <div class="side-label">章节</div>
+      <div id="chapter-list"></div>
+      <div class="record-controls">
+        <button class="btn" data-act="outline">小说大纲</button>
+        <button class="btn primary" data-act="record-book" title="按章节顺序读取本书正文并调用已配置的 AI">一键录入</button>
+        <div id="record-status" class="muted small" role="status">录入本书待分析章节</div>
+      </div>
+      <div id="usage" class="muted small"></div>
+    </aside>
+
+    <main id="center">
+      <div class="editor-head">
+        <span id="writing-book" class="workspace-label"></span>
+        <div class="row gap">
+          <div id="writing-modes" class="seg" role="group" aria-label="写作模式">
+            <button type="button" data-mode-write="solo" title="自己写正文，完成后照常核查" aria-pressed="true">独写</button>
+            <button type="button" data-mode-write="coauthor" title="按需请 AI 扩写、接写或润色" aria-pressed="false">共写</button>
+          </div>
+          <button class="btn sm hidden" id="btn-coauthor" data-act="coauthor">AI 共写</button>
+          <button class="btn sm ghost" data-act="versions" title="历史版本">历史版本</button>
+          <button class="btn primary" id="btn-complete" data-act="complete" title="Ctrl+Enter">完成本章</button>
+        </div>
+      </div>
+      <div id="banner" class="hidden"></div>
+      <div class="editor-wrap">
+        <div class="writing-page">
+          <input id="chapter-title" spellcheck="false" aria-label="章节标题">
+          <textarea id="editor" spellcheck="false" aria-label="章节正文" placeholder="从这里开始写……"></textarea>
+        </div>
+      </div>
+      <div class="statusbar">
+        <span id="st-count"></span>
+        <span id="st-save"></span>
+        <span id="st-progress"></span>
+        <button class="btn sm" id="btn-proofread" data-act="proofread">字符审核</button>
+      </div>
+    </main>
+
+    <aside id="right">
+      <div class="memory-head"><span class="memory-mark" aria-hidden="true"></span>小说记忆</div>
+      <div class="tabs">
+        <button data-tab="summary" class="on">本章摘要</button>
+        <button data-tab="cast">人物与设定</button>
+        <button data-tab="issues">核查提醒<span id="issue-badge"></span></button>
+        <button data-tab="diagram">图谱</button>
+        <button data-tab="ask">问答</button>
+      </div>
+      <div id="panel"></div>
+    </aside>
+  </section>
+</div>
+
+<div id="modal-root"></div>
+<div id="toasts"></div>
+<script src="app.js"></script>
+</body>
+</html>

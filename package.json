@@ -1,0 +1,46 @@
+{
+  "name": "xuzhang",
+  "productName": "续章",
+  "version": "1.8.0",
+  "description": "续章 · 长篇小说写作、自动备份、记忆与逻辑核查",
+  "main": "src/main.js",
+  "author": "xuzhang",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/core.test.js",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.xuzhang.app",
+    "productName": "续章",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/book-pen.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "续章",
+      "artifactName": "XuZhang-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "XuZhang-Portable-${version}.exe"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}
